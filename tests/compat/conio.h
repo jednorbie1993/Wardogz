@@ -1,0 +1,1 @@
+/* conio unused by original dog.c */
