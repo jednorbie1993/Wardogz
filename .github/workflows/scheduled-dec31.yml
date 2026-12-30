@@ -1,0 +1,28 @@
+name: Scheduled December 31 Commit
+
+on:
+  schedule:
+    - cron: '10 1 31 12 *'
+
+permissions:
+  contents: write
+
+jobs:
+  scheduled-commit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Scheduled commit
+        env:
+          TZ: Asia/Tokyo
+        run: |
+          [ "$(date +%F)" = "2026-12-31" ] || exit 0
+          git config user.name "$(git show -s --format=%an origin/scheduled-dec31)"
+          git config user.email "$(git show -s --format=%ae origin/scheduled-dec31)"
+          git cherry-pick --no-commit origin/scheduled-dec31
+          git commit -m "Add Windows compatibility header"
+          git push origin main
